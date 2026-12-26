@@ -46,6 +46,10 @@ if st.button("क्लिप बनाएं"):
                         "format": "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
                         "outtmpl": raw_path,
                         "merge_output_format": "mp4",
+                        "extractor_args": {"youtube": {"player_client": ["android", "web"]}},
+                        "http_headers": {
+                            "User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36"
+                        },
                     }
                     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                         ydl.download([url.strip()])
