@@ -43,12 +43,16 @@ if st.button("क्लिप बनाएं"):
                     ydl_opts = {
                         "quiet": True,
                         "no_warnings": True,
-                        "format": "best/bestvideo+bestaudio",
+                        "format": "bv*+ba/b",
                         "outtmpl": raw_path,
                         "merge_output_format": "mp4",
-                        "extractor_args": {"youtube": {"player_client": ["android", "web"]}},
+                        "extractor_args": {
+                            "youtube": {
+                                "player_client": ["tv_embedded", "ios", "android", "web"],
+                            }
+                        },
                         "http_headers": {
-                            "User-Agent": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120.0.0.0 Mobile Safari/537.36"
+                            "User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
                         },
                     }
                     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
