@@ -43,7 +43,7 @@ if st.button("क्लिप बनाएं"):
                     ydl_opts = {
                         "quiet": True,
                         "no_warnings": True,
-                        "format": "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
+                        "format": "best/bestvideo+bestaudio",
                         "outtmpl": raw_path,
                         "merge_output_format": "mp4",
                         "extractor_args": {"youtube": {"player_client": ["android", "web"]}},
